@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import Logo from "@/components/logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +34,7 @@ export default function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Logo />
-        <nav className="hidden md:flex gap-6">
+        <nav className="hidden md:flex gap-6 items-center">
           {links.map((link) => (
             <Link
               key={link.name}
@@ -43,6 +44,8 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
+          <div className="w-px h-4 bg-surface mx-2" />
+          <ThemeToggle />
         </nav>
       </div>
     </header>

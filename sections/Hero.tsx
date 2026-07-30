@@ -111,14 +111,14 @@ export default function Hero() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full h-80 rounded-xl bg-[#1f1d2e] border border-surface shadow-2xl overflow-hidden flex flex-col z-10"
+          className="w-full h-80 rounded-xl bg-background border border-surface shadow-2xl overflow-hidden flex flex-col z-10"
         >
           {/* Terminal Header */}
-          <div className="h-10 bg-[#2a273f] border-b border-[#393552] flex items-center px-4 gap-2">
-            <div className="w-3 h-3 rounded-full bg-[#eb6f92]" />
-            <div className="w-3 h-3 rounded-full bg-[#f6c177]" />
-            <div className="w-3 h-3 rounded-full bg-[#9ccfd8]" />
-            <span className="ml-2 text-xs font-mono text-[#908caa]">arjith@dev ~ bash</span>
+          <div className="h-10 bg-surface border-b border-overlay flex items-center px-4 gap-2">
+            <div className="w-3 h-3 rounded-full bg-love" />
+            <div className="w-3 h-3 rounded-full bg-gold" />
+            <div className="w-3 h-3 rounded-full bg-success" />
+            <span className="ml-2 text-xs font-mono text-subtle">arjith@dev ~ bash</span>
           </div>
           {/* Terminal Body */}
           <div className="flex-1 p-6 font-mono text-sm overflow-hidden">
@@ -135,7 +135,7 @@ export default function Hero() {
                   <span>$</span>
                   <span className="text-foreground">{terminalSequence[termIndex].cmd}</span>
                 </div>
-                <div className="text-[#908caa] whitespace-pre-wrap">
+                <div className="text-subtle whitespace-pre-wrap">
                   {terminalSequence[termIndex].output}
                 </div>
                 <motion.div 

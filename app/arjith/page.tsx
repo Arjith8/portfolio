@@ -88,13 +88,13 @@ export default function TerminalPage() {
 
   return (
     <div 
-      className="min-h-screen bg-[#1f1d2e] text-[#e0def4] font-mono p-4 sm:p-8 flex flex-col"
+      className="min-h-screen bg-background text-foreground font-mono p-4 sm:p-8 flex flex-col"
       onClick={() => inputRef.current?.focus()}
     >
       <div className="flex-1 w-full max-w-4xl mx-auto">
         <div className="mb-8">
           <h1 className="text-accent-primary font-bold text-xl mb-2">Welcome to Arjith's Terminal</h1>
-          <p className="text-[#908caa]">Type 'help' to see available commands.</p>
+          <p className="text-subtle">Type 'help' to see available commands.</p>
         </div>
 
         <div className="space-y-4">
@@ -107,9 +107,9 @@ export default function TerminalPage() {
             >
               <div className="flex gap-2 text-accent-primary">
                 <span>arjith@portfolio:~$</span>
-                <span className="text-[#e0def4]">{h.cmd}</span>
+                <span className="text-foreground">{h.cmd}</span>
               </div>
-              <div className="text-[#908caa] whitespace-pre-wrap">{h.out}</div>
+              <div className="text-subtle whitespace-pre-wrap">{h.out}</div>
             </motion.div>
           ))}
 
@@ -120,7 +120,7 @@ export default function TerminalPage() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="flex-1 bg-transparent border-none outline-none text-[#e0def4]"
+              className="flex-1 bg-transparent border-none outline-none text-foreground"
               autoFocus
             />
           </form>

@@ -1,6 +1,27 @@
 @import "tailwindcss";
 
 :root {
+  /* Rosé Pine Dawn (Light) */
+  --background: #faf4ed;
+  --surface: #fffaf3;
+  --overlay: #f2e9e1;
+  --muted: #9893a5;
+  --subtle: #797593;
+  --foreground: #575279;
+  --love: #b4637a;
+  --gold: #ea9d34;
+  --rose: #d7827e;
+  --pine: #286983;
+  --foam: #56949f;
+  --iris: #907aa9;
+  
+  --accent-primary: var(--iris);
+  --accent-secondary: var(--pine);
+  --success: var(--foam);
+}
+
+
+.dark {
   --background: #232136;
   --surface: #2a273f;
   --overlay: #393552;
@@ -13,7 +34,6 @@
   --pine: #3e8fb0;
   --foam: #9ccfd8;
   --iris: #c4a7e7;
-  
   --accent-primary: var(--iris);
   --accent-secondary: var(--pine);
   --success: var(--foam);
@@ -30,6 +50,13 @@
   --color-accent-primary: var(--accent-primary);
   --color-accent-secondary: var(--accent-secondary);
   --color-success: var(--success);
+  
+  --color-love: var(--love);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --color-pine: var(--pine);
+  --color-foam: var(--foam);
+  --color-iris: var(--iris);
   
   --font-sans: var(--font-inter), var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-jetbrains-mono), var(--font-geist-mono), monospace;
