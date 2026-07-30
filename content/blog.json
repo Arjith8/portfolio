@@ -1,0 +1,16 @@
+[
+  {
+    "id": "building-autograd",
+    "title": "Building an Autograd Engine from Scratch",
+    "date": "2023-10-15",
+    "readTime": "8 min read",
+    "description": "A deep dive into the math and implementation of automatic differentiation in Python."
+  },
+  {
+    "id": "scaling-backends",
+    "title": "Scaling Backends: Lessons from Production",
+    "date": "2023-09-02",
+    "readTime": "12 min read",
+    "description": "What I learned about database optimization and caching when our API hit limits."
+  }
+]

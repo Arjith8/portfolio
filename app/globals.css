@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #232136;
+  --surface: #2a273f;
+  --overlay: #393552;
+  --muted: #6e6a86;
+  --subtle: #908caa;
+  --foreground: #e0def4;
+  --love: #eb6f92;
+  --gold: #f6c177;
+  --rose: #ea9a97;
+  --pine: #3e8fb0;
+  --foam: #9ccfd8;
+  --iris: #c4a7e7;
+  
+  --accent-primary: var(--iris);
+  --accent-secondary: var(--pine);
+  --success: var(--foam);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-overlay: var(--overlay);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--foreground);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-success: var(--success);
+  
+  --font-sans: var(--font-inter), var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-geist-mono), monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--overlay);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@keyframes pixel-glitch-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-4px, 2px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(4px, -2px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-4px, 1px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(4px, 2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-4px, -2px); }
+  100% { clip-path: inset(30% 0 40% 0); transform: translate(4px, 1px); }
+}
+
+@keyframes pixel-glitch-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(4px, -2px); }
+  20% { clip-path: inset(30% 0 20% 0); transform: translate(-4px, 2px); }
+  40% { clip-path: inset(70% 0 10% 0); transform: translate(4px, 1px); }
+  60% { clip-path: inset(20% 0 50% 0); transform: translate(-4px, -2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(4px, 2px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-4px, -1px); }
+}
+
+.glitch-layer-1 {
+  animation: pixel-glitch-1 0.2s infinite linear alternate-reverse;
+}
+.glitch-layer-2 {
+  animation: pixel-glitch-2 0.25s infinite linear alternate;
 }

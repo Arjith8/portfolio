@@ -1,0 +1,48 @@
+[
+  {
+    "id": "theml",
+    "title": "TheML",
+    "description": "Building neural networks from scratch. Almost like an operating system.",
+    "implemented": [
+      "Linear Regression",
+      "Logistic Regression",
+      "Neural Network",
+      "Momentum Optimizer",
+      "Manual Gradient Descent",
+      "Manual Autograd",
+      "Training Visualization"
+    ],
+    "roadmap": [
+      "Transformers",
+      "Diffusion",
+      "GAN",
+      "CUDA",
+      "Triton"
+    ],
+    "techStack": ["Python", "NumPy", "C++"],
+    "lessonsLearned": "Understanding the mathematics behind backpropagation is crucial for optimizing large-scale models.",
+    "demo": "https://theml.example.com",
+    "github": "https://github.com/arjith/theml",
+    "featured": true
+  },
+  {
+    "id": "notario",
+    "title": "Notario",
+    "description": "Scalable backend, API design, Authentication, and Database management.",
+    "techStack": ["Go", "PostgreSQL", "Docker", "Redis"],
+    "lessonsLearned": "Designing idempotent APIs simplifies state management significantly.",
+    "demo": "https://notario.example.com",
+    "github": "https://github.com/arjith/notario",
+    "featured": true
+  },
+  {
+    "id": "hrms",
+    "title": "HRMS",
+    "description": "Enterprise project for managing human resources at scale.",
+    "techStack": ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    "lessonsLearned": "Complex role-based access control requires a solid permission matrix.",
+    "demo": "https://hrms.example.com",
+    "github": "https://github.com/arjith/hrms",
+    "featured": true
+  }
+]

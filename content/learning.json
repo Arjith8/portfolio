@@ -1,0 +1,21 @@
+{
+  "codeforces": {
+    "rating": 1342,
+    "problemsSolved": 342,
+    "streak": 14
+  },
+  "currentFocus": {
+    "machineLearning": {
+      "topic": "Manual Autograd Engine",
+      "progress": 72
+    },
+    "systems": {
+      "reading": "Designing Data Intensive Applications",
+      "progress": 45
+    },
+    "linux": {
+      "reading": "OSTEP",
+      "progress": 60
+    }
+  }
+}

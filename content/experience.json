@@ -1,0 +1,28 @@
+[
+  {
+    "id": "dom-ventas",
+    "company": "Dom Ventas",
+    "role": "Software Engineer Intern",
+    "date": "2023 - Present",
+    "highlights": [
+      "Built GenAI application",
+      "Cloud Run deployment",
+      "Canary Releases"
+    ],
+    "description": "Amazon listing automation. Reduced workflow by 65%."
+  },
+  {
+    "id": "paradox",
+    "company": "Paradox",
+    "role": "Backend Developer",
+    "date": "2022 - 2023",
+    "highlights": [
+      "Docker",
+      "AWS",
+      "Django",
+      "Performance",
+      "Testing"
+    ],
+    "description": "ORM optimization and critical bug fixes."
+  }
+]
