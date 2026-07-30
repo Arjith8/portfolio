@@ -8,7 +8,6 @@ import GitHubStats from "@/sections/GitHubStats";
 import Philosophy from "@/sections/Philosophy";
 import Blog from "@/sections/Blog";
 import Contact from "@/sections/Contact";
-import LogoPlayground from "@/components/LogoPlayground";
 
 export default function Home() {
   return (
@@ -23,7 +22,6 @@ export default function Home() {
       <Philosophy />
       <Blog />
       <Contact />
-      <LogoPlayground />
     </div>
   );
 }

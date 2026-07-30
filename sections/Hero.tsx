@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { GithubIcon as Github, LinkedinIcon as Linkedin, XIcon } from "@/components/icons";
+import { Terminal, TerminalPrompt } from "@/components/Terminal";
+import HeroName from "@/components/HeroName";
 import Link from "next/link";
 
 const typingPhrases = [
@@ -47,9 +49,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-4">
-              Arjith A R
-            </h1>
+            <HeroName />
             <div className="flex flex-wrap gap-3 mb-6 text-subtle text-lg md:text-xl font-medium">
               <span>Software Engineer</span>
               <span className="text-muted hidden md:inline">•</span>
@@ -111,17 +111,9 @@ export default function Hero() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full h-80 rounded-xl bg-background border border-surface shadow-2xl overflow-hidden flex flex-col z-10"
+          className="w-full z-10"
         >
-          {/* Terminal Header */}
-          <div className="h-10 bg-surface border-b border-overlay flex items-center px-4 gap-2">
-            <div className="w-3 h-3 rounded-full bg-love" />
-            <div className="w-3 h-3 rounded-full bg-gold" />
-            <div className="w-3 h-3 rounded-full bg-success" />
-            <span className="ml-2 text-xs font-mono text-subtle">arjith@dev ~ bash</span>
-          </div>
-          {/* Terminal Body */}
-          <div className="flex-1 p-6 font-mono text-sm overflow-hidden">
+          <Terminal className="h-80 rounded-xl">
             <AnimatePresence mode="wait">
               <motion.div
                 key={termIndex}
@@ -129,13 +121,10 @@ export default function Hero() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="flex flex-col gap-2"
+                className="flex flex-col gap-1"
               >
-                <div className="flex gap-2 text-accent-primary">
-                  <span>$</span>
-                  <span className="text-foreground">{terminalSequence[termIndex].cmd}</span>
-                </div>
-                <div className="text-subtle whitespace-pre-wrap">
+                <TerminalPrompt command={terminalSequence[termIndex].cmd} />
+                <div className="text-subtle whitespace-pre-wrap mt-1">
                   {terminalSequence[termIndex].output}
                 </div>
                 <motion.div 
@@ -145,7 +134,7 @@ export default function Hero() {
                 />
               </motion.div>
             </AnimatePresence>
-          </div>
+          </Terminal>
         </motion.div>
       </div>
     </section>

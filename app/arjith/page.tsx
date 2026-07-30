@@ -1,6 +1,9 @@
 "use client"
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+import { Terminal, TerminalPrompt } from "@/components/Terminal";
 
 export default function TerminalPage() {
   const [history, setHistory] = useState<{ cmd: string; out: React.ReactNode }[]>([
@@ -88,45 +91,45 @@ export default function TerminalPage() {
 
   return (
     <div 
-      className="min-h-screen bg-background text-foreground font-mono p-4 sm:p-8 flex flex-col"
+      className="min-h-screen bg-background flex flex-col"
       onClick={() => inputRef.current?.focus()}
     >
-      <div className="flex-1 w-full max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-accent-primary font-bold text-xl mb-2">Welcome to Arjith's Terminal</h1>
-          <p className="text-subtle">Type 'help' to see available commands.</p>
-        </div>
+      <Terminal className="flex-1 rounded-none border-none shadow-none" bodyClassName="p-4 sm:p-8 overflow-y-auto">
+        <div className="w-full max-w-4xl mx-auto flex flex-col min-h-full">
+          <div className="mb-8">
+            <h1 className="text-accent-primary font-bold text-xl mb-2">Welcome to Arjith's Terminal</h1>
+            <p className="text-subtle">Type 'help' to see available commands.</p>
+          </div>
 
-        <div className="space-y-4">
-          {history.map((h, i) => (
-            <motion.div 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              key={i} 
-              className="space-y-2"
-            >
-              <div className="flex gap-2 text-accent-primary">
-                <span>arjith@portfolio:~$</span>
-                <span className="text-foreground">{h.cmd}</span>
-              </div>
-              <div className="text-subtle whitespace-pre-wrap">{h.out}</div>
-            </motion.div>
-          ))}
+          <div className="space-y-4">
+            {history.map((h, i) => (
+              <motion.div 
+                initial={{ opacity: 0 }} 
+                animate={{ opacity: 1 }} 
+                key={i} 
+                className="space-y-2"
+              >
+                <TerminalPrompt command={h.cmd} />
+                <div className="text-subtle whitespace-pre-wrap">{h.out}</div>
+              </motion.div>
+            ))}
 
-          <form onSubmit={handleCommand} className="flex gap-2 text-accent-primary">
-            <span>arjith@portfolio:~$</span>
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              className="flex-1 bg-transparent border-none outline-none text-foreground"
-              autoFocus
-            />
-          </form>
-          <div ref={bottomRef} />
+            <form onSubmit={handleCommand} className="mt-4">
+              <TerminalPrompt>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  className="flex-1 bg-transparent border-none outline-none text-foreground"
+                  autoFocus
+                />
+              </TerminalPrompt>
+            </form>
+            <div ref={bottomRef} />
+          </div>
         </div>
-      </div>
+      </Terminal>
     </div>
   );
 }
