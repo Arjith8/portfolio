@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin, XIcon } from "@/components/icons";
-import { Terminal, TerminalPrompt } from "@/components/Terminal";
+import { GithubIcon as Github, LinkedinIcon as Linkedin, XIcon, CodeforcesIcon } from "@/components/icons";
+import HeroTerminal from "@/components/HeroTerminal";
 import HeroName from "@/components/HeroName";
 import Link from "next/link";
 
@@ -15,28 +15,14 @@ const typingPhrases = [
   "Obsessed with understanding how things work."
 ];
 
-const terminalSequence = [
-  { cmd: "python train.py", output: "Epoch 0\\nLoss 0.89\\n...\\nEpoch 50\\nLoss 0.17\\n...\\nEpoch 100\\nLoss 0.02\\n\\nTraining Complete." },
-  { cmd: "git commit -m \"Implement Momentum Optimizer\"", output: "[main 84b29c] Implement Momentum Optimizer\\n 1 file changed, 14 insertions(+), 2 deletions(-)" },
-  { cmd: "submit solution.cpp", output: "Compiling...\\nRunning Test Case 1...\\n...\\nAccepted\\nCodeforces #1342A" }
-];
-
 export default function Hero() {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [termIndex, setTermIndex] = useState(0);
 
   useEffect(() => {
     const phraseInterval = setInterval(() => {
       setPhraseIndex((prev) => (prev + 1) % typingPhrases.length);
     }, 4000);
     return () => clearInterval(phraseInterval);
-  }, []);
-
-  useEffect(() => {
-    const termInterval = setInterval(() => {
-      setTermIndex((prev) => (prev + 1) % terminalSequence.length);
-    }, 5000);
-    return () => clearInterval(termInterval);
   }, []);
 
   return (
@@ -102,6 +88,13 @@ export default function Hero() {
               >
                 <Linkedin className="w-5 h-5" />
               </Link>
+              <Link
+                href="https://codeforces.com/profile/arjith-x11"
+                target="_blank"
+                className="p-3 border border-surface bg-surface/50 hover:bg-surface text-foreground rounded-lg transition-colors"
+              >
+                <CodeforcesIcon className="w-5 h-5" />
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -113,28 +106,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="w-full z-10"
         >
-          <Terminal className="h-80 rounded-xl">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={termIndex}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col gap-1"
-              >
-                <TerminalPrompt command={terminalSequence[termIndex].cmd} />
-                <div className="text-subtle whitespace-pre-wrap mt-1">
-                  {terminalSequence[termIndex].output}
-                </div>
-                <motion.div 
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ repeat: Infinity, duration: 0.8 }}
-                  className="w-2 h-4 bg-foreground mt-1"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </Terminal>
+          <HeroTerminal />
         </motion.div>
       </div>
     </section>

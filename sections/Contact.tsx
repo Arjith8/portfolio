@@ -1,7 +1,7 @@
 "use client"
 import { motion } from "framer-motion";
 import { Mail, ArrowRight } from "lucide-react";
-import { GithubIcon as Github, LinkedinIcon as Linkedin, XIcon } from "@/components/icons";
+import { GithubIcon as Github, LinkedinIcon as Linkedin, XIcon, CodeforcesIcon } from "@/components/icons";
 
 export default function Contact() {
   return (
@@ -54,7 +54,13 @@ export default function Contact() {
                 className="p-4 bg-surface/50 border border-surface rounded-lg text-foreground hover:bg-surface hover:text-accent-primary transition-colors flex items-center gap-2 font-medium"
               >
                 <XIcon className="w-5 h-5" />
-                X (Twitter)
+              </a>
+              <a 
+                href="https://codeforces.com/profile/arjith-x11"
+                target="_blank"
+                className="p-4 bg-surface/50 border border-surface rounded-lg text-foreground hover:bg-surface hover:text-accent-primary transition-colors flex items-center gap-2 font-medium"
+              >
+                <CodeforcesIcon className="w-5 h-5" />
               </a>
             </div>
           </div>
