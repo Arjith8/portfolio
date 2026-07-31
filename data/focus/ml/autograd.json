@@ -1,0 +1,12 @@
+{
+  "title": "Manual Autograd Engine",
+  "status": "pending",
+  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/autograd",
+  "summary": "Building a custom automatic differentiation engine and computational graph from scratch.",
+  "details": {
+    "learnings": [
+      "Computational graphs and topological sorting.",
+      "Chain rule application across dynamic graphs."
+    ]
+  }
+}

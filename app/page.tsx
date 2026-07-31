@@ -2,12 +2,10 @@ import Hero from "@/sections/Hero";
 import About from "@/sections/About";
 import Experience from "@/sections/Experience";
 import Projects from "@/sections/Projects";
-import Learning from "@/sections/Learning";
+import CurrentFocus from "@/sections/CurrentFocus";
 import TechStack from "@/sections/TechStack";
 import GitHubStats from "@/sections/GitHubStats";
 import CodeforcesStats from "@/sections/CodeforcesStats";
-import Philosophy from "@/sections/Philosophy";
-import Blog from "@/sections/Blog";
 import Contact from "@/sections/Contact";
 
 export default function Home() {
@@ -17,12 +15,10 @@ export default function Home() {
       <About />
       <Experience />
       <Projects />
-      <Learning />
+      <CurrentFocus />
       <TechStack />
       <GitHubStats />
       <CodeforcesStats />
-      <Philosophy />
-      <Blog />
       <Contact />
     </div>
   );

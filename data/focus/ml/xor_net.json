@@ -1,0 +1,17 @@
+{
+  "title": "XOR Net",
+  "status": "completed",
+  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/xor_net",
+  "summary": "Taught me the fundamentals of building a basic multi-layer Neural Network.",
+  "details": {
+    "learnings": [
+      "Forward and backward passes through multiple layers.",
+      "Activation function (ReLU, Sigmoid) derivatives."
+    ],
+    "bug": {
+      "issue": "Model failed to classify properly (Underfitting).",
+      "cause": "Used too few hidden neurons, mathematically limiting the network from learning the non-linear XOR boundary.",
+      "fix": "Increased hidden layer capacity and debugged intermediate layer outputs."
+    }
+  }
+}

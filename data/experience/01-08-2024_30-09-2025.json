@@ -1,0 +1,45 @@
+{
+  "company": "Paradox",
+  "location": "IIT Madras",
+  "role": "Backend Developer",
+  "startDate": "Aug 2024",
+  "endDate": "Sep 2025",
+  "achievements": [
+    {
+      "summary": "Designed REST API endpoints and optimized ORM queries using Python Django.",
+      "why": "High-traffic routes were suffering from database bottleneck issues.",
+      "impact": "Greatly reduced database load and improved overall endpoint response times.",
+      "quantified": "Optimized queries on critical paths ensuring stable high-traffic performance."
+    },
+    {
+      "summary": "Fixed a severe N+1 query issue in the Django ORM involving missing FK prefetches.",
+      "why": "The system was making excessive sequential database calls for related objects.",
+      "impact": "Streamlined database access by fetching related objects efficiently in a single query.",
+      "quantified": "Reduced database requests from 150 down to just 2 per request."
+    },
+    {
+      "summary": "Acted as first responder to diagnose and mitigate a production DDoS attack.",
+      "why": "The platform was overwhelmed by malicious traffic disrupting legitimate users.",
+      "impact": "Analyzed Nginx logs and journalctl to identify the attack vector and secure the infrastructure.",
+      "quantified": "Restored service availability quickly by applying UFW rules and Cloudflare reverse proxy."
+    },
+    {
+      "summary": "Automated EC2 provisioning with Docker and auto-scaling cluster configurations using Bash.",
+      "why": "Manual server provisioning was slow and inconsistent during traffic spikes.",
+      "impact": "Created reproducible infrastructure deployments with all dependencies pre-configured.",
+      "quantified": "Enabled seamless auto-scaling to handle variable load efficiently."
+    },
+    {
+      "summary": "Containerized local development environments using Docker.",
+      "why": "New developers faced setup issues which slowed down velocity.",
+      "impact": "Standardized the local stack, ensuring environment parity with production.",
+      "quantified": "Reduced developer onboarding time from several days to just a few hours."
+    },
+    {
+      "summary": "Introduced comprehensive unit and integration tests across the Django codebase.",
+      "why": "The project lacked automated testing, making refactoring highly risky.",
+      "impact": "Established a culture of testing and safeguarded critical business logic against regressions.",
+      "quantified": "Drove test coverage from 0% to 33%."
+    }
+  ]
+}

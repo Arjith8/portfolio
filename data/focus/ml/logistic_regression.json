@@ -1,0 +1,17 @@
+{
+  "title": "Logistic Regression",
+  "status": "completed",
+  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/logistic_regression",
+  "summary": "Learned the critical importance of loss functions. Compared MSE vs BCE for classification tasks.",
+  "details": {
+    "learnings": [
+      "Difference in gradient shapes between MSE and BCE.",
+      "How log likelihoods define classification bounds."
+    ],
+    "bug": {
+      "issue": "Loss and gradients exploding to NaN.",
+      "cause": "The BCE log term `log(y - y^)` approached 0, resulting in `log(0) = -inf`.",
+      "fix": "Clamped the predictions using a small epsilon `1e-7` to prevent perfect 0s and 1s inside the log."
+    }
+  }
+}

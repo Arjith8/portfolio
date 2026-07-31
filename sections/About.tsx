@@ -1,8 +1,6 @@
 "use client"
 import { motion } from "framer-motion";
 import { CheckCircle2, Circle } from "lucide-react";
-import roadmapData from "@/content/roadmap.json";
-
 export default function About() {
   const cards = [
     {
@@ -22,14 +20,17 @@ export default function About() {
   return (
     <section id="about" className="py-24 relative">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.h2 
+        <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl font-bold mb-12"
+          className="mb-16"
         >
-          About Me
-        </motion.h2>
+          <p className="text-3xl md:text-5xl font-medium leading-tight text-foreground">
+            "I don't want to just use machine learning.<br className="hidden md:block"/>
+            <span className="text-subtle">I want to understand every equation well enough to build it from scratch.</span>"
+          </p>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {cards.map((card, i) => (
@@ -54,36 +55,6 @@ export default function About() {
           ))}
         </div>
 
-        {/* Current Focus Roadmap */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="p-8 rounded-xl bg-surface/20 border border-surface"
-        >
-          <h3 className="text-2xl font-bold mb-6 text-foreground">Current Focus</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {roadmapData.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="flex items-center gap-3 text-sm"
-              >
-                {item.status === "completed" ? (
-                  <CheckCircle2 className="w-5 h-5 text-success" />
-                ) : (
-                  <Circle className="w-5 h-5 text-muted" />
-                )}
-                <span className={item.status === "completed" ? "text-foreground" : "text-subtle"}>
-                  {item.title}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

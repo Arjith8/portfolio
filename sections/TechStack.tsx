@@ -3,12 +3,12 @@ import { motion } from "framer-motion";
 
 export default function TechStack() {
   const stack = {
-    "Languages": ["Python", "Go", "Rust", "TypeScript", "SQL"],
+    "Languages": ["Python", "TypeScript", "SQL"],
     "Frontend": ["Next.js", "React", "Tailwind CSS"],
     "Backend": ["FastAPI", "Flask", "Django", "Express"],
-    "Infrastructure": ["Docker", "GitHub Actions", "Azure", "Cloud Run", "PostgreSQL"],
-    "Observability": ["Grafana", "Prometheus", "Loki", "Tempo", "OpenTelemetry"],
-    "Machine Learning": ["PyTorch", "NumPy", "Pandas", "OpenCV", "Transformers"]
+    "Infrastructure": ["Docker", "GitHub Actions", "Azure", "GCP", "AWS", "PostgreSQL"],
+    "Observability": ["Alloy", "LogFire", "OpenTelemetry"],
+    "Machine Learning": ["PyTorch", "NumPy", "Pandas", "Transformers"]
   };
 
   return (

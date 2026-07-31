@@ -1,0 +1,21 @@
+{
+  "title": "Custom Optimizers",
+  "status": "mixed",
+  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/utils/optimizer",
+  "summary": "Implementing classic gradient descent optimization algorithms completely from scratch.",
+  "details": {
+    "learnings": [
+      "How momentum helps escape local minima.",
+      "Adaptive learning rates via AdaGrad and RMSProp."
+    ],
+    "breakdown": [
+      { "name": "Gradient Descent", "state": "completed" },
+      { "name": "Momentum", "state": "completed" },
+      { "name": "AdaGrad", "state": "completed" },
+      { "name": "AdaDelta", "state": "completed" },
+      { "name": "RMSProp", "state": "completed" },
+      { "name": "Adam", "state": "pending" },
+      { "name": "Nesterov", "state": "dropped", "note": "Math intuition missing. Parked for now." }
+    ]
+  }
+}

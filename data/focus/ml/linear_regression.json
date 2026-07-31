@@ -1,0 +1,12 @@
+{
+  "title": "Linear Regression",
+  "status": "completed",
+  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/linear_regression",
+  "summary": "First ever model I built from scratch using PyTorch.",
+  "details": {
+    "learnings": [
+      "How gradients and learning rates mathematically converge.",
+      "Fundamental tensor manipulation and PyTorch operations."
+    ]
+  }
+}
