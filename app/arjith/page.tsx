@@ -28,7 +28,7 @@ export default function TerminalPage() {
         output = "Available commands: help, skills, projects, x, roadmap, github, clear, whoami, cat philosophy.txt, neofetch";
         break;
       case "skills":
-        output = "Verilog, Nios II, C, Rust, Python, TypeScript, Docker, OpenTelemetry";
+        output = "Verilog, Nios II Assembly, C, C++, Rust, Python, TypeScript, Docker, OpenTelemetry";
         break;
       case "projects":
         output = projects.map(project => project.title).join(", ");

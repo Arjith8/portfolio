@@ -1,7 +1,7 @@
 export default function TechStack() {
   const skills = {
-    "Digital design": "Verilog, SystemVerilog, FSMs, Icarus Verilog",
-    "Systems": "C, Rust, Tokio, Linux, Bash, SQLite",
+    "Digital design": "Verilog, SystemVerilog, FSMs, Icarus Verilog, Nios II Assembly",
+    "Systems": "C, C++, Rust, Tokio, Linux, Bash, SQLite",
     "Backend": "Python, Django, FastAPI, PostgreSQL, TypeScript",
     "Deployment & tracing": "Docker, GitHub Actions, Azure, AWS, GCP, OpenTelemetry",
   };
