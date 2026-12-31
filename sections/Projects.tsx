@@ -1,89 +1,79 @@
-"use client"
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import projectsData from "@/content/projects.json";
-import { ExternalLink, ChevronRight, X } from "lucide-react";
-import { GithubIcon as Github } from "@/components/icons";
-import Link from "next/link";
+import Image from "next/image";
+import links from "@/content/links.json";
+import projects from "@/content/projects.json";
+import trace from "@/public/evidence/trace.json";
 
-export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState<string | null>(null);
+function DesignNotes() {
+  return (
+    <div className="grid lg:grid-cols-2 gap-5 mt-7">
+      <figure className="lab">
+        <h4>gshare branch predictor</h4>
+        <p>The low seven PC bits and seven history bits select a 2-bit saturating counter. On a miss, the predictor restores the saved history and appends the actual outcome.</p>
+        <div className="diagram" aria-label="Prediction datapath">
+          <span>PC ⊕ history</span> → <span>128 × 2 PHT</span> → <span>MSB</span>
+        </div>
+        <Image src="/evidence/gshare.svg" width={1050} height={268} alt="Gshare waveform showing history advancing from 01 to 03 to 07, then recovering to 02 on cycle six" />
+        <figcaption>Cycle 6 · The branch resolves as taken = 0. History rolls back from 07 to 02.</figcaption>
+      </figure>
+      <figure className="lab">
+        <h4>UART receiver FSM</h4>
+        <p>The receiver samples eight bits, least significant first. A low stop bit sends the state machine into a wait state until the line returns high.</p>
+        <div className="diagram" aria-label="Valid frame state transitions">
+          <span>Idle</span> → <span>8 data bits</span> → <span>Stop</span> → <span>Idle</span>
+        </div>
+        <Image src="/evidence/uart.svg" width={1050} height={184} alt="UART simulation of byte A5, with valid high for one cycle after the stop bit" />
+        <figcaption>Cycle 10 · The high stop bit validates byte 0xA5 for one clock.</figcaption>
+        <a href="/evidence/uart.sv" download>UART RTL and testbench ↓</a>
+      </figure>
+    </div>
+  );
+}
+
+function BackendTrace() {
+  const request = trace.find(span => span.attributes["http.method"] === "GET");
+  if (!request) return null;
 
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl font-bold mb-16"
-        >
-          Projects
-        </motion.h2>
+    <figure className="lab mt-5">
+      <h4>Deployment and trace pipeline</h4>
+      <div className="diagram">
+        <span>GitHub Actions</span> → <span>Docker Hub</span> → <span>Azure Container Apps</span>
+      </div>
+      <div className="diagram">
+        <span>Django</span> → <span>OTLP</span> → <span>Alloy</span> → <span>Tempo</span>
+      </div>
+      <figcaption className="break-all">
+        Local Django test client · GET / · HTTP {request.attributes["http.status_code"]} · {request.duration_ms} ms view span
+        <br />Trace {request.context.trace_id.slice(2)}
+      </figcaption>
+    </figure>
+  );
+}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projectsData.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              onClick={() => setSelectedProject(project.id)}
-              className={`p-6 rounded-xl bg-surface/20 border border-surface cursor-pointer hover:bg-surface/40 hover:-translate-y-2 transition-all duration-300 group ${project.id === 'theml' ? 'md:col-span-2 lg:col-span-3 bg-surface/30' : ''}`}
-            >
-              <div className="flex justify-between items-start mb-4">
-                <h3 className={`font-bold ${project.id === 'theml' ? 'text-4xl text-accent-primary' : 'text-2xl text-foreground'}`}>
-                  {project.title}
-                </h3>
-                <div className="flex gap-2">
-                  <Link href={project.github} onClick={e => e.stopPropagation()} target="_blank" className="p-2 bg-surface/50 rounded-lg hover:text-accent-secondary transition-colors">
-                    <Github className="w-5 h-5" />
-                  </Link>
-                  {project.demo && (
-                    <Link href={project.demo} onClick={e => e.stopPropagation()} target="_blank" className="p-2 bg-surface/50 rounded-lg hover:text-accent-secondary transition-colors">
-                      <ExternalLink className="w-5 h-5" />
-                    </Link>
-                  )}
-                </div>
-              </div>
-              <p className="text-subtle mb-6 text-lg">{project.description}</p>
-              
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {project.techStack.map(tech => (
-                  <span key={tech} className="px-3 py-1 bg-surface border border-overlay rounded-full text-xs font-mono text-muted">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              {project.id === 'theml' && (
-                <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-surface">
-                  <div>
-                    <h4 className="font-semibold text-accent-secondary mb-3">Implemented</h4>
-                    <ul className="space-y-1">
-                      {project.implemented?.map(item => (
-                        <li key={item} className="text-sm text-subtle flex items-center gap-2">
-                          <div className="w-1 h-1 bg-success rounded-full" /> {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-accent-primary mb-3">Roadmap</h4>
-                    <ul className="space-y-1">
-                      {project.roadmap?.map(item => (
-                        <li key={item} className="text-sm text-subtle flex items-center gap-2">
-                          <ChevronRight className="w-3 h-3 text-muted" /> {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              )}
-            </motion.div>
-          ))}
-        </div>
+export default function Projects() {
+  return (
+    <section className="block-section" id="projects">
+      <h2>Featured Projects</h2>
+      <div className="grid md:grid-cols-2 gap-6">
+        {projects.map(project => (
+          <article key={project.title} className={`project ${project.wide ? "md:col-span-2" : ""}`}>
+            <h3>{project.title}</h3>
+            <p className="font-mono text-sm dark:text-foam text-pine my-3">{project.tech}</p>
+            <p>{project.summary}</p>
+            {project.benchmark && (
+              <p className="mt-3">{project.benchmark}</p>
+            )}
+            <div className="flex flex-wrap gap-x-6 gap-y-3 mt-5">
+              {project.links.map(([label, key]) => (
+                <a key={label} href={links[key as keyof typeof links] ?? key}>
+                  {label} {key.endsWith(".zip") ? "↓" : "↗"}
+                </a>
+              ))}
+            </div>
+            {project.designNotes && <DesignNotes />}
+            {project.trace && <BackendTrace />}
+          </article>
+        ))}
       </div>
     </section>
   );

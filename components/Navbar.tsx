@@ -17,11 +17,11 @@ export default function Navbar() {
   }, []);
 
   const links = [
-    { name: "About", href: "#about" },
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
+    { name: "Education", href: "#education" },
+    { name: "Skills", href: "#skills" },
     { name: "Learning", href: "#learning" },
-    { name: "Blog", href: "#blog" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -38,8 +38,8 @@ export default function Navbar() {
           {links.map((link) => (
             <Link
               key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-subtle hover:text-foreground transition-colors"
+              href={`/${link.href}`}
+              className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
             >
               {link.name}
             </Link>
@@ -47,6 +47,11 @@ export default function Navbar() {
           <div className="w-px h-4 bg-surface mx-2" />
           <ThemeToggle />
         </nav>
+        <div className="md:hidden flex gap-4 items-center">
+          <Link href="/#projects">Projects</Link>
+          <Link href="/#contact">Contact</Link>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

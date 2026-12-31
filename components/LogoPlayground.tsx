@@ -1,5 +1,4 @@
 "use client"
-import { motion } from "framer-motion";
 
 export default function LogoPlayground() {
   return (
@@ -7,7 +6,7 @@ export default function LogoPlayground() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-4">Logo Playground</h2>
-          <p className="text-subtle">Check these 10 variations for the "ARJITH" logo. We can swap out the "AA" in the navbar once you decide.</p>
+          <p className="text-subtle">Check these 10 variations for the &quot;ARJITH&quot; logo. We can swap out the &quot;AA&quot; in the navbar once you decide.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -1,5 +1,4 @@
 import { CodeforcesIcon } from "@/components/icons";
-import { Activity } from "lucide-react";
 
 async function getCodeforcesData() {
   try {
@@ -16,7 +15,7 @@ async function getCodeforcesData() {
       return data.result[0];
     }
     return null;
-  } catch (error) {
+  } catch {
     return null;
   }
 }

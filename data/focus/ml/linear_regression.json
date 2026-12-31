@@ -1,7 +1,7 @@
 {
   "title": "Linear Regression",
   "status": "completed",
-  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/linear_regression",
+  "link": "https://github.com/Arjith8/TheML-AIClub/tree/main/linear_regression",
   "summary": "First ever model I built from scratch using PyTorch.",
   "details": {
     "learnings": [

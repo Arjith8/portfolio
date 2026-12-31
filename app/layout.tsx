@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Arjith A R - Software Engineer",
-  description: "Portfolio of Arjith A R - Software Engineer, Machine Learning Engineer",
+  description: "Arjith A R | Software Engineer working on systems and computer architecture. Verilog simulations, Rust tools and backend traces.",
 };
 
 export default function RootLayout({

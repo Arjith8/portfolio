@@ -1,7 +1,7 @@
 {
   "title": "Custom Optimizers",
   "status": "mixed",
-  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/utils/optimizer",
+  "link": "https://github.com/Arjith8/TheML-AIClub/tree/main/utils/optimizer",
   "summary": "Implementing classic gradient descent optimization algorithms completely from scratch.",
   "details": {
     "learnings": [

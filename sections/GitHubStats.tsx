@@ -14,11 +14,11 @@ async function getGitHubData() {
     }
 
     const userData = await userRes.json();
-    const reposData = await reposRes.json();
+    const reposData: { name: string; html_url: string; fork: boolean; stargazers_count: number }[] = await reposRes.json();
 
-    const stars = reposData.reduce((acc: number, repo: any) => acc + repo.stargazers_count, 0);
+    const stars = reposData.reduce((acc: number, repo) => acc + repo.stargazers_count, 0);
     // Take top 4 recently updated repos that are not forks
-    const recentRepos = reposData.filter((r: any) => !r.fork).slice(0, 4);
+    const recentRepos = reposData.filter(r => !r.fork).slice(0, 4);
 
     return {
       repos: userData.public_repos,
@@ -26,7 +26,7 @@ async function getGitHubData() {
       stars,
       recentRepos
     };
-  } catch (error) {
+  } catch {
     return null;
   }
 }

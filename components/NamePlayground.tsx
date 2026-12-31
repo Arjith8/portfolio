@@ -6,7 +6,7 @@ export default function NamePlayground() {
       <div className="max-w-6xl mx-auto px-6">
         <div className="mb-16 text-center">
           <h2 className="text-3xl font-bold mb-4 text-accent-primary">Hero Typography Playground</h2>
-          <p className="text-subtle">10 variations for the "Arjith A R" hero heading.</p>
+          <p className="text-subtle">10 variations for the &quot;Arjith A R&quot; hero heading.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

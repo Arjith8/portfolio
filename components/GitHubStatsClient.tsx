@@ -7,7 +7,7 @@ interface GitHubStatsClientProps {
   repos: number;
   stars: number;
   followers: number;
-  pinnedRepos: any[];
+  pinnedRepos: { name: string; html_url: string }[];
 }
 
 export default function GitHubStatsClient({ repos, stars, followers, pinnedRepos }: GitHubStatsClientProps) {

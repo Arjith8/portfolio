@@ -1,6 +1,5 @@
 "use client"
 import { motion } from "framer-motion";
-import { CheckCircle2, Circle } from "lucide-react";
 export default function About() {
   const cards = [
     {
@@ -27,8 +26,8 @@ export default function About() {
           className="mb-16"
         >
           <p className="text-3xl md:text-5xl font-medium leading-tight text-foreground">
-            "I don't want to just use machine learning.<br className="hidden md:block"/>
-            <span className="text-subtle">I want to understand every equation well enough to build it from scratch.</span>"
+            I like building things from first principles.<br className="hidden md:block"/>
+            <span className="text-subtle">I start with a small example and check each step.</span>
           </p>
         </motion.div>
 

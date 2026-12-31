@@ -1,28 +1,97 @@
 [
   {
-    "id": "theml",
-    "title": "theML-AIClan",
-    "description": "Building neural networks, autograd engines, and optimizers entirely from scratch in PyTorch.",
-    "implemented": [
-      "Linear Regression",
-      "Logistic Regression",
-      "Neural Network",
-      "Momentum Optimizer",
-      "Manual Gradient Descent",
-      "Manual Autograd",
-      "Training Visualization"
+    "title": "Digital Design & Computer Architecture",
+    "tech": "Verilog · SystemVerilog · Icarus Verilog",
+    "summary": "I solved all 182 HDLBits exercises. I then built two standalone simulations to test how a predictor recovers from a wrong guess and how a receiver handles a missing stop bit.",
+    "links": [
+      [
+        "HDLBits 182/182",
+        "hdl"
+      ],
+      [
+        "Download gshare + tests",
+        "/evidence/gshare.zip"
+      ]
     ],
-    "roadmap": [
-      "Transformers",
-      "Diffusion",
-      "GAN",
-      "CUDA",
-      "Triton"
+    "wide": true,
+    "designNotes": true
+  },
+  {
+    "title": "Cordanui",
+    "tech": "Rust · Ratatui · Tokio · SQLite",
+    "summary": "My terminal goal tracker froze when I selected a goal, assigned work or synced with GitHub. Following those actions through the event loop led me to blocking SQLite reads and HTTP calls. I moved that work to worker threads and made the UI draw from cached state so it can keep responding to keys during sync.",
+    "links": [
+      [
+        "Source",
+        "cordanui"
+      ],
+      [
+        "Terminal demo",
+        "/evidence/cordanui.gif"
+      ]
+    ]
+  },
+  {
+    "title": "RedBlackTree",
+    "tech": "C · GCC · Make",
+    "summary": "Reading about Linux scheduling got me curious about how a tree stays balanced as keys arrive. I implemented insertion, rotations and recoloring in C and printed the tree so I could follow the changes after each insert.",
+    "links": [
+      [
+        "Source",
+        "tree"
+      ]
+    ]
+  },
+  {
+    "title": "Observable Backend",
+    "tech": "Django · Docker · GitHub Actions · Azure · OpenTelemetry",
+    "summary": "I packaged a Django API in Docker and set up GitHub Actions to build and publish container images for Azure Container Apps. I configured Grafana Alloy to forward OpenTelemetry spans to Tempo. The local trace below follows a request from the Django test client through the home view.",
+    "links": [
+      [
+        "Source",
+        "backend"
+      ],
+      [
+        "Open trace JSON",
+        "/evidence/trace.json"
+      ]
     ],
-    "techStack": ["Python", "PyTorch", "NumPy", "Mathematics"],
-    "lessonsLearned": "Understanding the mathematics behind backpropagation is crucial for optimizing large-scale models.",
-    "demo": "",
-    "github": "https://github.com/Arjith-X11/theML-AIClan",
-    "featured": true
+    "wide": true,
+    "trace": true
+  },
+  {
+    "title": "ML from First Principles",
+    "tech": "Python · NumPy · PyTorch",
+    "summary": "I started with linear and logistic regression, then used XOR to test a hidden layer. Writing the gradients and optimizers by hand let me follow the same parameter update through momentum, RMSProp and Adam.",
+    "links": [
+      [
+        "Source",
+        "ml"
+      ]
+    ]
+  },
+  {
+    "title": "Reading Companion",
+    "tech": "Sarvam Year-End Hackathon · FastAPI · Next.js · Qdrant",
+    "summary": "Our team built a reader for technical textbooks. Select a passage, translate it into Hindi or Tamil, listen to it and ask a question. Each answer links back to the page so you can check the explanation in context.",
+    "links": [
+      [
+        "Try as a guest",
+        "guest"
+      ],
+      [
+        "75-second demo",
+        "demo"
+      ],
+      [
+        "Source",
+        "reading"
+      ],
+      [
+        "Benchmark",
+        "benchmark"
+      ]
+    ],
+    "benchmark": "Across 97 answerable questions, hybrid search returned all the required passages in the top five for 71 questions. BM25 alone did so for 61."
   }
 ]

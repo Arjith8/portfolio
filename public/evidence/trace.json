@@ -1,0 +1,54 @@
+[
+  {
+    "name": "GET home",
+    "context": {
+      "trace_id": "0xc8188f7d7ba086e6c54372e011d8f54c",
+      "span_id": "0xef4c696f0a25c08d",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xb9f5ee777c4addc0",
+    "start_time": "2026-12-31T06:42:23.033629Z",
+    "end_time": "2026-12-31T06:42:23.036155Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {
+      "http.method": "GET",
+      "http.scheme": "http",
+      "http.status_code": 200
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "service.name": "ObservableBackend (local)"
+      }
+    },
+    "duration_ms": 2.526
+  },
+  {
+    "name": "Django test client",
+    "context": {
+      "trace_id": "0xc8188f7d7ba086e6c54372e011d8f54c",
+      "span_id": "0xb9f5ee777c4addc0",
+      "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2026-12-31T06:42:22.799781Z",
+    "end_time": "2026-12-31T06:42:23.036273Z",
+    "status": {
+      "status_code": "UNSET"
+    },
+    "attributes": {},
+    "events": [],
+    "links": [],
+    "resource": {
+      "attributes": {
+        "service.name": "ObservableBackend (local)"
+      }
+    },
+    "duration_ms": 236.492
+  }
+]

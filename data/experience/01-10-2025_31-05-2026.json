@@ -1,51 +1,10 @@
 {
   "company": "Dom Ventas",
-  "location": "Bangalore",
-  "role": "Full Stack Developer Intern",
-  "startDate": "Oct 2025",
-  "endDate": "May 2026",
-  "achievements": [
-    {
-      "summary": "Built and deployed a greenfield AI agent for automating the listing process using PydanticAI and Gemini APIs.",
-      "why": "Manual generation of property listing text was highly tedious, time-consuming, and expensive.",
-      "impact": "Streamlined the text generation pipeline with production-grade LLM orchestration and observability via Logfire.",
-      "quantified": "Reduced listing creation time from 1 hour to 15 minutes, cutting costs from approx ₹150 to ₹26 per listing."
-    },
-    {
-      "summary": "Built REST APIs and microservices for a property analysis platform serving international clients using Python and FastAPI.",
-      "why": "Needed scalable asynchronous backend services to handle complex property data processing.",
-      "impact": "Provided a robust architectural foundation for the platform's core logic and client-facing features.",
-      "quantified": "Successfully served global client traffic with non-blocking async execution."
-    },
-    {
-      "summary": "Designed an ECR-based CI/CD pipeline with GitHub Actions and automated ECS deployments.",
-      "why": "Manual deployments were error-prone and caused service interruptions.",
-      "impact": "Enabled seamless container image builds and deployments with automated health checks.",
-      "quantified": "Achieved zero-downtime releases and accelerated delivery cycles."
-    },
-    {
-      "summary": "Implemented Git commit-triggered code quality checks using Ruff and basedpyright.",
-      "why": "Codebase lacked consistent formatting and strict type safety across the team.",
-      "impact": "Enforced linting, formatting, and type checking on every commit automatically.",
-      "quantified": "Eliminated runtime type errors and dramatically improved code review efficiency."
-    },
-    {
-      "summary": "Patched a data duplication bug in PostgreSQL by fixing an improper SQLAlchemy join.",
-      "why": "Users were experiencing inaccurate duplicated data records on the platform.",
-      "impact": "Restored data integrity and accuracy for the end users.",
-      "quantified": "Resolved 100% of data duplication reports related to the core query."
-    },
-    {
-      "summary": "Diagnosed and resolved a multi-layered frontend caching bug using Trie-based caching and TanStack Query.",
-      "why": "Stale data was persisting unexpectedly on the client side, causing a poor user experience.",
-      "impact": "Implemented a robust caching invalidation strategy that properly synchronized state.",
-      "quantified": "Resolved a highly complex 2+ week blocking issue within 3 days."
-    },
-    {
-      "summary": "Built server-rendered pages using React/Next.js SSR alongside the FastAPI backend.",
-      "why": "Global customers on low-speed networks experienced severe layout shifts and slow initial loads.",
-      "impact": "Delivered fully rendered HTML directly to the client, greatly improving perceived performance.",
-      "quantified": "Significantly improved First Contentful Paint (FCP) and overall load times on slow networks."
-    }
+  "role": "Software Engineering Intern",
+  "date": "Oct 2025 – May 2026",
+  "highlights": [
+    "Built a six-agent workflow for Amazon product listings using PydanticAI and Gemini. Deployed it on Cloud Run and cut listing time by up to 65%.",
+    "Debugged an 800+ line PostgreSQL query in SQLAlchemy, removing duplicate records and correcting an inventory calculation within five days.",
+    "Added Ruff and basedpyright checks for a team of 24+ engineers and mentored two interns on an AWS data pipeline."
   ]
 }

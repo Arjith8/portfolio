@@ -1,13 +1,13 @@
 "use client"
 import { useState, useRef, useEffect } from "react";
+import projects from "@/content/projects.json";
+import links from "@/content/links.json";
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { Terminal, TerminalPrompt } from "@/components/Terminal";
 
 export default function TerminalPage() {
   const [history, setHistory] = useState<{ cmd: string; out: React.ReactNode }[]>([
-    { cmd: "whoami", out: "Arjith A R - Engineer on a journey." }
+    { cmd: "whoami", out: "Arjith A R - Software Engineer | Systems & Computer Architecture" }
   ]);
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -28,31 +28,31 @@ export default function TerminalPage() {
         output = "Available commands: help, skills, projects, x, roadmap, github, clear, whoami, cat philosophy.txt, neofetch";
         break;
       case "skills":
-        output = "Python, Go, Rust, TypeScript, C++, PyTorch, Docker, Kubernetes, Next.js";
+        output = "Verilog, Nios II, C, Rust, Python, TypeScript, Docker, OpenTelemetry";
         break;
       case "projects":
-        output = "1. TheML (Building NNs from scratch)\n2. Notario (Scalable Auth Backend)\n3. HRMS (Enterprise Tool)";
+        output = projects.map(project => project.title).join(", ");
         break;
       case "x":
         output = "Opening X (Twitter)...";
         window.open("https://x.com/Arjith88", "_blank");
         break;
       case "roadmap":
-        output = "Current Target: Manual Autograd -> CNN -> Transformers -> Diffusion -> CUDA";
+        output = "Nios II assembly, instruction counts and OS internals";
         break;
       case "github":
         output = "Opening GitHub...";
-        window.open("https://github.com/arjith", "_blank");
+        window.open(links.github, "_blank");
         break;
       case "clear":
         setHistory([]);
         setInput("");
         return;
       case "whoami":
-        output = "Arjith A R - Engineer on a journey.";
+        output = "Arjith A R - Software Engineer | Systems & Computer Architecture";
         break;
       case "cat philosophy.txt":
-        output = "\"I don't want to just use machine learning. I want to understand every equation well enough to build it from scratch.\"";
+        output = "I learn how systems work by building and testing their parts.";
         break;
       case "neofetch":
         output = (
@@ -80,7 +80,7 @@ export default function TerminalPage() {
       case "":
         break;
       default:
-        output = `Command not found: ${cmd}. Type 'help' to see available commands.`;
+        output = `Command not found: ${cmd}. Type <code>help</code> to see available commands.`;
     }
 
     if (cmd !== "") {
@@ -97,8 +97,8 @@ export default function TerminalPage() {
       <Terminal className="flex-1 rounded-none border-none shadow-none" bodyClassName="p-4 sm:p-8 overflow-y-auto">
         <div className="w-full max-w-4xl mx-auto flex flex-col min-h-full">
           <div className="mb-8">
-            <h1 className="text-accent-primary font-bold text-xl mb-2">Welcome to Arjith's Terminal</h1>
-            <p className="text-subtle">Type 'help' to see available commands.</p>
+            <h1 className="text-accent-primary font-bold text-xl mb-2">Welcome to Arjith&apos;s Terminal</h1>
+            <p className="text-subtle">Type <code>help</code> to see available commands.</p>
           </div>
 
           <div className="space-y-4">

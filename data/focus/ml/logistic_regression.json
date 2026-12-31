@@ -1,7 +1,7 @@
 {
   "title": "Logistic Regression",
   "status": "completed",
-  "link": "https://github.com/Arjith-X11/theML-AIClan/tree/main/logistic_regression",
+  "link": "https://github.com/Arjith8/TheML-AIClub/tree/main/logistic_regression",
   "summary": "Learned the critical importance of loss functions. Compared MSE vs BCE for classification tasks.",
   "details": {
     "learnings": [
